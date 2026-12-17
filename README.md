@@ -39,7 +39,7 @@ Major Components and features
 * 2D Sketcher. Allows to design 2d sketches applying geometric constraints. Uses HTML5 canvas for rendering.      
 * 3D Boolean engine. OpenCascade is used to perform booleans on BREP objects.
 * Feature History. Accumulates features builds a 3d model step by step. A compare step is employed to propagate edge/face IDs forward to provide a stable and robust model. 
-* Export to **STL**, **DWG** and **SVG** formats
+* Export to **STL**, **DXF** and **SVG** formats
 * Saving projects in the browser locale storage
 * Repository of dimensions. For example if there is a line length constraint applied, it's not necessary to hardcode some length value. 
   A dimension with a symbolic name can be created and the constraint can refer to that dimension by name. 
@@ -50,7 +50,7 @@ Major Components and features
 This modeler is already used for:
 
 * Designing of 3d models to get them 3d-printed. 3D models are based on parametric 2d sketches. All models can be exported as an STL file and 3d-printed after.     
-* Creating of 2d parametric sketches which could be exported to DWG or SVG format.   
+* Create 2D parametric sketches and export them to DXF or SVG.
 
 Supported Constraints
 =====================
