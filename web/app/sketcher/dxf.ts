@@ -9,9 +9,11 @@ import { EndPoint } from './shapes/point';
 import { Segment } from './shapes/segment';
 import { SketchObject } from './shapes/sketch-object';
 import { Layer } from './viewer2d';
+import { DEG_RAD, makeAngle0_360 } from 'math/commons';
 
-function deg2rad(a: number) {
-    return (a * Math.PI) / 180;
+// DXF stores arc angles in degrees, while the sketcher keeps them in radians.
+function toDxfDegrees(rad: number) {
+  return makeAngle0_360(rad) / DEG_RAD;
 }
 
 export class DxfWriterAdapter {
@@ -54,8 +56,8 @@ export class DxfWriterAdapter {
     this.writer.addArc(
       point3d(shape.c.x, shape.c.y),
       shape.r.get(),
-      deg2rad(shape.getStartAngle()),
-      deg2rad(shape.getEndAngle())
+      toDxfDegrees(shape.getStartAngle()),
+      toDxfDegrees(shape.getEndAngle())
     );
   }
 
@@ -64,12 +66,15 @@ export class DxfWriterAdapter {
   }
 
   private _ellipse(shape: Ellipse) {
-    const majorX = Math.cos(shape.rotation) * shape.radiusX;
-    const majorY = Math.sin(shape.rotation) * shape.radiusX;
+    // DXF requires the minor to major axis ratio to be <= 1.
+    const yIsMajor = shape.radiusY > shape.radiusX;
+    const major = yIsMajor ? shape.radiusY : shape.radiusX;
+    const minor = yIsMajor ? shape.radiusX : shape.radiusY;
+    const majorAngle = yIsMajor ? shape.rotation + Math.PI / 2 : shape.rotation;
     this.writer.addEllipse(
       point3d(shape.centerX, shape.centerY),
-      point3d(majorX, majorY),
-      shape.radiusY / shape.radiusX,
+      point3d(Math.cos(majorAngle) * major, Math.sin(majorAngle) * major),
+      minor / major,
       0,
       2 * Math.PI
     );
